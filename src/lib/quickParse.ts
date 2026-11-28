@@ -22,7 +22,8 @@ export function parseQuickEntry(raw: string, fallbackKind: TxKind): QuickDraft {
   const tokens = rest.trim().split(/\s+/).filter(Boolean);
   let amount: number | null = null;
   let amtIdx = -1;
-  for (let i = 0; i < tokens.length; i++) {
+  // scan backwards so "2am coffee 4.50" grabs 4.50, not 2
+  for (let i = tokens.length - 1; i >= 0; i--) {
     const clean = tokens[i].replace(/^\$/, '').replace(/,/g, '');
     if (/^\d+(\.\d{1,2})?$/.test(clean) && Number(clean) > 0) {
       amount = Number(clean);
