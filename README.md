@@ -9,3 +9,5 @@ Local-first cashflow ledger and recurring-bill runway planner. Data stays in bro
 - Recurring bills and paychecks (`weekly`, `biweekly`, `monthly`)
 - Monthly spending envelopes with inline cap editing
 - Shortcuts: `n` for quick entry, `/` for search, `Esc` to close modals
+
+## Run locally
