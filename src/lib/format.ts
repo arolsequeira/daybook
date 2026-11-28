@@ -11,8 +11,12 @@ export function addDays(isoDate: string, days: number): string {
 
 export function addMonthsSafe(isoDate: string, months: number): string {
   const [y, m, d] = isoDate.split('-').map(Number);
-  const dt = new Date(y, m - 1 + months, d);
-  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const idx = m - 1 + months;
+  const yr = y + Math.floor(idx / 12);
+  const mo = ((idx % 12) + 12) % 12;
+  // clamp so Jan 31 -> Feb 28 instead of rolling into March
+  const lastDay = new Date(yr, mo + 1, 0).getDate();
+  return `${yr}-${String(mo + 1).padStart(2, '0')}-${String(Math.min(d, lastDay)).padStart(2, '0')}`;
 }
 
 export function fmtMoney(value: number, currency = '$', showSign = false): string {
