@@ -13,3 +13,6 @@ Local-first cashflow ledger and recurring-bill runway planner. Data stays in bro
 ## Run locally
 
 ```bash
+npm install
+npm run dev
+```
