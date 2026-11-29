@@ -56,3 +56,12 @@ export const TransactionList = forwardRef<HTMLInputElement, Props>(
                 <div className="flex items-center gap-2 shrink-0">
                   <span className={`text-sm tabular-nums font-medium ${tx.kind === 'income' ? 'text-[#2f6b4f]' : ''}`}>{tx.kind === 'income' ? '+' : '-'}{fmtMoney(tx.amount, currency)}</span>
                   <button type="button" onClick={() => onDelete(tx.id)} aria-label={`Delete ${tx.label}`} className="p-1 text-[#a8a29e] hover:text-[#b91c1c] sm:opacity-0 sm:group-hover:opacity-100"><Trash2 className="w-3.5 h-3.5" /></button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  },
+);

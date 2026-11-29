@@ -84,3 +84,4 @@ export function SettingsModal({ open, settings, onClose, onSaveSettings, onExpor
       </div>
     </div>
   );
+}
